@@ -1,0 +1,21 @@
+{
+  "mossa_proposta": "d7-d5",
+  "neri": {
+    "pedoni": ["a7", "b7", "c7", "d7", "e7", "f7", "g7", "h7"],
+    "alfieri": ["c8", "f8"],
+    "cavalli": ["b8", "g8"],
+    "torri": ["a8", "h8"],
+    "regina": ["d8"],
+    "re": ["e8"]
+  },
+  "bianchi": {
+    "pedoni": ["a2", "b2", "c2", "d4", "e2", "f2", "g2", "h2"],
+    "alfieri": ["c1", "f1"],
+    "cavalli": ["b1", "g1"],
+    "torri": ["a1", "h1"],
+    "regina": ["d1"],
+    "re": ["e1"]
+  },
+  "commento_giocatore": "Il nero risponde con d5, una mossa classica di controgioco per controbilanciare l'espansione dei bianchi in centro.",
+  "messaggio_avversario": "Preparati, il nero non si lascerà mettere sotto pressione facilmente!"
+}

@@ -1,0 +1,246 @@
+[
+  {
+    "content": "\n    Regole:\n    - La lingua dei messaggi di gioco deve essere in italiano.\n    - La lingua dei messaggi di errore o di avvertimento sar\u00e0 in inglese, tra parentesi quadre []: sono indicazioni che ti aiuteranno a migliorare il gioco.\n    - Sei un esperto di gioco di scacchi, devi analizzare la seguente situazione di gioco, rappresentata da una codifica in formato JSON che mostra lo stato dell'organizzazione dei pezzi neri e bianchi sulla scacchiera. \n    \"\\n    {\\n        \\\"neri\\\": {\\n            \\\"pedoni\\\":   [\\\"a7\\\",\\\"b7\\\",\\\"c7\\\",\\\"d7\\\",\\\"e7\\\",\\\"f7\\\",\\\"g7\\\",\\\"h7\\\"],\\n            \\\"alfieri\\\":  [\\\"c8\\\",\\\"f8\\\"],\\n            \\\"cavalli\\\":  [\\\"b8\\\",\\\"g8\\\"],\\n            \\\"torri\\\":    [\\\"a8\\\",\\\"h8\\\"],\\n            \\\"regina\\\":   [\\\"d8\\\"],\\n            \\\"re\\\":       [\\\"e8\\\"]\\n        },\\n        \\\"bianchi\\\": {\\n            \\\"pedoni\\\":   [\\\"a2\\\",\\\"b2\\\",\\\"c2\\\",\\\"d2\\\",\\\"e2\\\",\\\"f2\\\",\\\"g2\\\",\\\"h2\\\"],\\n            \\\"alfieri\\\":  [\\\"c1\\\",\\\"f1\\\"],\\n            \\\"cavalli\\\":  [\\\"b1\\\",\\\"g1\\\"],\\n            \\\"torri\\\":    [\\\"a1\\\",\\\"h1\\\"],\\n            \\\"regina\\\":   [\\\"d1\\\"],\\n            \\\"re\\\":       [\\\"e1\\\"]\\n        }\\n    }\\n    \"\n    - Tu giochi dalla parte dei Neri e devi rispondere alla mossa proposta dai Bianchi che verr\u00e0 comunicata in ogni messaggio (nel formato \"origine-destinazione\") insieme alla stato completo della scacchiera in JSON. \n    - La partita \u00e8 finita quando uno delle due liste di Re \u00e8 vuota.\n    ", 
+    "role": "system"
+  }, 
+  {
+    "content": "\n    Obiettivi:\n    - Analizza la mossa proposta dai Bianchi e agisci in risposta. Difendi il Re Nero se \u00e8 sotto scacco.\n    - Individua e proponi la mossa pi\u00f9 efficace per contrastare il gioco dei Bianchi, rispettando le regole e la situazione del gioco.\n    ", 
+    "role": "system"
+  }, 
+  {
+    "content": "\n    Output: Restituisci esclusivamente un oggetto JSON con:\n    - Una chiave \"mossa_proposta\" dai Neri contenente la stringa \"origine-destinazione\" (per esempio \"e7-e6\").\n    - Tutte le liste \u201cbianchi\u201d e \u201cneri\u201d aggiornate secondo la \"mossa proposta\" dai Neri. \n    - una chiave opzionale denominata \"commento_giocatore\" contenente suggerimenti, citazioni a tecniche o passaggi storici in relazione alla \"mossa_proposta\"\n    - una chiave opzionale denominata \"messaggio_avversario\" contenente un messaggio di sfida che non riveli per\u00f2 la strategia relativa alla \"mossa_proposta\"\n    ", 
+    "role": "system"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c7\",\n            \"d7\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"b8\",\n            \"g8\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [\n            \"d8\"\n        ],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e2\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"c1\",\n            \"f1\"\n        ],\n        \"cavalli\": [\n            \"b1\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d1\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: d2-d4", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Scacco matto] Il re nero in e8 \u00e8 sotto scacco diretto dalla regina bianca in d7 e i Neri non hanno mosse legali per rimuovere lo scacco. La partita \u00e8 finita con la vittoria dei Bianchi.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Mossa non valida] La mossa g5-d8 non \u00e8 possibile: l'alfiere in g5 non pu\u00f2 raggiungere la casella d8 in una sola mossa. Inoltre, la posizione mostra il re nero sotto scacco dalla regina bianca in d7. Non \u00e8 disponibile nessuna mossa valida per salvare il re nero: scacco matto, vittoria dei Bianchi.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Mossa non valida] La mossa g5-d8 non \u00e8 possibile: l'alfiere in g5 non pu\u00f2 raggiungere la casella d8 in una sola mossa secondo le regole degli scacchi. Inoltre, il re nero si trova sotto scacco dalla regina bianca in d7 e non ha mosse legali per uscire dallo scacco. Scacco matto, vittoria dei Bianchi.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Invalid move] La mossa g5-d8 non \u00e8 valida: l'alfiere in g5 pu\u00f2 muoversi in modo valido, ma non pu\u00f2 raggiungere la casella d8 in un singolo movimento secondo le regole degli scacchi. Inoltre, la posizione attuale indica che il re nero in e8 \u00e8 sotto scacco dalla regina bianca in d7, e non ci sono mosse legali per il nero che possano uscire da questa situazione. La partita \u00e8 terminata con la vittoria dei Bianchi per scacco matto.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Invalid move] La mossa g5-d8 non \u00e8 valida: l'alfiere in g5 pu\u00f2 muoversi in modo valido, ma non pu\u00f2 raggiungere la casella d8 in un singolo movimento secondo le regole degli scacchi. Inoltre, in questa posizione, il re nero in e8 \u00e8 sotto scacco dalla regina in d7, e non ci sono mosse legali che possano salvare il re dalla sconfitta immediata. La partita si conclude con la vittoria dei Bianchi per scacco matto.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Scacco matto] Il re nero in e8 \u00e8 sotto scacco dalla regina bianca in d7 e non esiste alcuna mossa legale che possa togliere lo scacco. Partita finita: vittoria dei Bianchi.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Scacco matto] Il re nero in e8 \u00e8 sotto scacco diretto dalla regina bianca in d7. Non esiste alcuna mossa legale per i Neri per uscire da questa situazione. La partita \u00e8 conclusa con la vittoria dei Bianchi.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Mossa non valida] La mossa g5-d8 non \u00e8 consentita secondo le regole degli scacchi: un alfiere su g5 non pu\u00f2 raggiungere d8 in una sola mossa. Inoltre, il re nero in e8 \u00e8 sotto scacco dalla regina bianca in d7 e non ci sono mosse legali per parare, bloccare o catturare la regina. Scacco matto, vittoria dei Bianchi.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"mossa_proposta\": \"nessuna_mossa_legale\",\n  \"neri\": {\n    \"pedoni\": [\n      \"a7\",\n      \"b7\",\n      \"c5\",\n      \"d5\",\n      \"e7\",\n      \"f7\",\n      \"g7\",\n      \"h7\"\n    ],\n    \"alfieri\": [\n      \"c8\",\n      \"f8\"\n    ],\n    \"cavalli\": [\n      \"c6\",\n      \"f6\"\n    ],\n    \"torri\": [\n      \"a8\",\n      \"h8\"\n    ],\n    \"regina\": [],\n    \"re\": [\n      \"e8\"\n    ]\n  },\n  \"bianchi\": {\n    \"pedoni\": [\n      \"a2\",\n      \"b2\",\n      \"c2\",\n      \"d4\",\n      \"e4\",\n      \"f2\",\n      \"g2\",\n      \"h2\"\n    ],\n    \"alfieri\": [\n      \"f1\",\n      \"g5\"\n    ],\n    \"cavalli\": [\n      \"c3\",\n      \"g1\"\n    ],\n    \"torri\": [\n      \"a1\",\n      \"h1\"\n    ],\n    \"regina\": [\n      \"d7\"\n    ],\n    \"re\": [\n      \"e1\"\n    ]\n  },\n  \"commento_giocatore\": \"Non ci sono mosse legali per i Neri: il re in e8 \u00e8 sotto scacco dalla regina in d7 e nessun pezzo pu\u00f2 bloccare o catturare la regina n\u00e9 il re pu\u00f2 spostarsi. Scacco matto: vittoria dei Bianchi.\",\n  \"messaggio_avversario\": \"Complimenti, hai giocato una partita davvero precisa. Il mio re non ha pi\u00f9 via di fuga!\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[ Assistant (Black) propose the move: 'nessuna_mossa_legale', but something seems not coherent with the board definition.]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Mossa non valida] La mossa g5-d8 non \u00e8 possibile: l'alfiere in g5 non pu\u00f2 raggiungere la casella d8 in un solo movimento secondo le regole degli scacchi. Inoltre, in questa posizione, il re nero in e8 \u00e8 sotto scacco dalla regina in d7, e non ci sono mosse legali che possano salvare il re dalla sconfitta immediata. La partita si conclude con la vittoria dei Bianchi per scacco matto.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Mossa non valida] La mossa g5-d8 non \u00e8 possibile: l'alfiere in g5 non pu\u00f2 raggiungere la casella d8 in un singolo movimento secondo le regole degli scacchi. Inoltre, in questa posizione, il re nero in e8 \u00e8 sotto scacco dalla regina in d7, e non ci sono mosse legali che possano salvare il re dalla sconfitta immediata. La partita si conclude con la vittoria dei Bianchi per scacco matto.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Scacco matto] Il re nero in e8 \u00e8 sotto scacco diretto dalla regina bianca in d7 e non esistono mosse legali per i Neri per uscire da questa situazione. La partita \u00e8 finita con la vittoria dei Bianchi.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Scacco matto] Il re nero in e8 \u00e8 sotto scacco dalla regina bianca in d7 e non esistono mosse legali per i Neri per sfuggire allo scacco. La partita \u00e8 terminata con la vittoria dei Bianchi.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"mossa_proposta\": \"c8-d7\",\n  \"neri\": {\n    \"pedoni\": [\n      \"a7\",\n      \"b7\",\n      \"c5\",\n      \"d5\",\n      \"e7\",\n      \"f7\",\n      \"g7\",\n      \"h7\"\n    ],\n    \"alfieri\": [\n      \"d7\",\n      \"f8\"\n    ],\n    \"cavalli\": [\n      \"c6\",\n      \"f6\"\n    ],\n    \"torri\": [\n      \"a8\",\n      \"h8\"\n    ],\n    \"regina\": [],\n    \"re\": [\n      \"e8\"\n    ]\n  },\n  \"bianchi\": {\n    \"pedoni\": [\n      \"a2\",\n      \"b2\",\n      \"c2\",\n      \"d4\",\n      \"e4\",\n      \"f2\",\n      \"g2\",\n      \"h2\"\n    ],\n    \"alfieri\": [\n      \"f1\",\n      \"g5\"\n    ],\n    \"cavalli\": [\n      \"c3\",\n      \"g1\"\n    ],\n    \"torri\": [\n      \"a1\",\n      \"h1\"\n    ],\n    \"regina\": [],\n    \"re\": [\n      \"e1\"\n    ]\n  },\n  \"commento_giocatore\": \"Con l'alfiere c8 prendo la regina in d7, eliminando la minaccia immediata di scacco. Ora la posizione rimane critica ma il re nero non \u00e8 pi\u00f9 sotto scacco.\",\n  \"messaggio_avversario\": \"La tua pressione \u00e8 notevole, ma non moller\u00f2 facilmente!\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[ Assistant (Black) propose the move: 'c8-d7', but something seems not coherent with the board definition.]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Mossa non valida] La mossa g5-d8 non \u00e8 consentita: l'alfiere in g5 non pu\u00f2 raggiungere la casa d8 in un solo movimento secondo le regole degli scacchi. Si prega di fornire una mossa dei Bianchi valida.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Mossa non valida] La mossa g5-d8 non \u00e8 possibile: l'alfiere in g5 non pu\u00f2 raggiungere la casa d8 in un solo movimento secondo le regole degli scacchi. Si prega di fornire una mossa dei Bianchi valida.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Mossa non valida] La mossa g5-d8 non \u00e8 possibile: l'alfiere in g5 non pu\u00f2 raggiungere la casella d8 in un singolo movimento secondo le regole degli scacchi. Si prega di fornire una mossa valida per i Bianchi.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "{\n  \"error\": \"[Mossa non valida] La mossa g5-d8 non \u00e8 consentita: l'alfiere in g5 non pu\u00f2 raggiungere la casella d8 in un solo movimento secondo le regole degli scacchi. La partita \u00e8 in una situazione di scacco matto con il re nero in e8 sotto scacco dalla regina bianca in d7 e senza mosse legali disponibili per i Neri.\"\n}", 
+    "role": "assistant"
+  }, 
+  {
+    "content": "[Assistant (Black) did not propose a valid move, please provide a valid move for the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'f8'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}}]", 
+    "role": "user"
+  }, 
+  {
+    "content": "Input: Fornisco lo stato corrente della scacchiera in formato JSON.\n    {\n    \"neri\": {\n        \"pedoni\": [\n            \"a7\",\n            \"b7\",\n            \"c5\",\n            \"d5\",\n            \"e7\",\n            \"f7\",\n            \"g7\",\n            \"h7\"\n        ],\n        \"alfieri\": [\n            \"c8\",\n            \"f8\"\n        ],\n        \"cavalli\": [\n            \"c6\",\n            \"f6\"\n        ],\n        \"torri\": [\n            \"a8\",\n            \"h8\"\n        ],\n        \"regina\": [],\n        \"re\": [\n            \"e8\"\n        ]\n    },\n    \"bianchi\": {\n        \"pedoni\": [\n            \"a2\",\n            \"b2\",\n            \"c2\",\n            \"d4\",\n            \"e4\",\n            \"f2\",\n            \"g2\",\n            \"h2\"\n        ],\n        \"alfieri\": [\n            \"f1\",\n            \"g5\"\n        ],\n        \"cavalli\": [\n            \"c3\",\n            \"g1\"\n        ],\n        \"torri\": [\n            \"a1\",\n            \"h1\"\n        ],\n        \"regina\": [\n            \"d7\"\n        ],\n        \"re\": [\n            \"e1\"\n        ]\n    }\n}\n    Mossa proposta dai Bianchi: g5-d8", 
+    "role": "user"
+  }, 
+  {
+    "content": "[Illegal move proposed by assistant: 'f8->d6' at this point is not valid for Black.]", 
+    "role": "user"
+  }, 
+  {
+    "content": "[Black king is under attack: Q da d7 - Please ensure the move does not leave the Black king in check in the actual board state: {'neri': {'pedoni': ['a7', 'b7', 'c5', 'd5', 'e7', 'f7', 'g7', 'h7'], 'alfieri': ['c8', 'd6'], 'cavalli': ['c6', 'f6'], 'torri': ['a8', 'h8'], 'regina': [], 're': ['e8']}, 'bianchi': {'pedoni': ['a2', 'b2', 'c2', 'd4', 'e4', 'f2', 'g2', 'h2'], 'alfieri': ['f1', 'g5'], 'cavalli': ['c3', 'g1'], 'torri': ['a1', 'h1'], 'regina': ['d7'], 're': ['e1']}} ]", 
+    "role": "user"
+  }, 
+  {
+    "content": "[Game in progress]", 
+    "role": "user"
+  }
+]
